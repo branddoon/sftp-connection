@@ -1,0 +1,19 @@
+server:
+  port: 8092
+
+spring:
+  application:
+    name: sftp-connection
+---
+sftp:
+  host: 172.26.25.56       # IP del servidor
+  port: 22
+  username: sftpuser
+  # Autenticación por clave (recomendado)
+  private-key-path: classpath:keys/sftp_rsa_key
+  private-key-passphrase:    # dejar vacío si la clave no tiene passphrase
+  # Autenticación por contraseña (alternativa)
+  password: ""
+  remote-base-path: /uploads
+  connection-timeout: 10000  # ms
+  session-timeout: 30000     # ms
